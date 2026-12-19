@@ -32,7 +32,7 @@ Select **Sound off** to turn on audio. A breeze carries through the windows. You
 
 Inverse uses Aether to assemble the hotel from reusable architecture, materials, lights and props. This public release contains the browser player for one finished environment. It runs locally on your device.
 
-The renderer combines a precomputed light field with changing sun shadows, water reflections and first-person movement. On the service stairs, the same fracture profiles shape both the openings in the masonry and the shafts of light. Fragments rest on a height grid for each tread. In the pool, a wave simulation changes the reflected windows as you swim.
+The renderer combines a precomputed light field with changing sun shadows, water reflections and first-person movement. On the service stairs, the same fracture profiles shape both the openings in the masonry and the shafts of light. Fragments rest on a height grid for each tread. Dives, kicks and arm strokes move the same pool surface you see from above and below. Look up underwater to see each wave bend the roof through refraction, then follow the bubbles as they rise and break the surface.
 
 ## Credits
 
