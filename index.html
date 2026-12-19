@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d1c">
+<meta name="description" content="Walk the deserted halls of Hôtel Aurelia. Swim under its vaulted roof, follow daylight up the ruined stairs and step out onto the balcony. A first-person web experience by Inverse.">
+<title>Hôtel Aurelia • Inverse</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23112120'/%3E%3Cpath d='M6 34V19a14 14 0 0 1 28 0v15M12 34V19a8 8 0 0 1 16 0v15M6 20h28M20 20V5m0 15L9 10m11 10 11-10' fill='none' stroke='%23e0c492' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body class="playing">
+<main id="viewport"><div id="hotelHud" hidden></div></main>
+<div id="settings" hidden inert aria-hidden="true"><output id="shortTime"></output><button id="paintJump"></button><div id="dayArc"><svg><circle id="sunDot"/></svg></div><div id="hotelWorld"></div><div id="hotelLight"></div></div>
+<section id="cover" aria-labelledby="title">
+  <header><div class="wordmark"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 37V19a16 16 0 0 1 32 0v18M10 37V19a10 10 0 0 1 20 0v18M4 20h32M20 20V3m0 17L8 8m12 12L32 8M2 37h36M17 37V24h6v13"/></svg>Inverse</div><span class="edition">Nº 01 &nbsp; / &nbsp; Daybreak</span></header>
+  <div class="intro">
+    <p class="eyebrow">A first-person exploration</p>
+    <h1 id="title">Hôtel <em>Aurelia</em></h1>
+    <p class="story">Swim beneath the glass roof. Follow the light up the ruined staircase to the gallery above.</p>
+    <div class="options"><button type="button" id="enter" disabled>Enter the hotel</button><label for="resolution">Quality <select id="resolution"><option value="draft">Performance</option><option selected value="balanced">Balanced</option><option value="full">High</option></select></label></div>
+    <p id="status" role="status" aria-live="polite">Downloading the hotel</p>
+    <a id="retry" href="./" hidden>Reload</a>
+  </div>
+  <footer><span class="hint" hidden></span><div class="tips"><span><b>W A S D</b> Walk</span><span><b>Drag</b> Look</span><span><b>J</b> Stairs</span><span><b>E</b> Interact</span><span><b>Esc</b> Menu</span></div>
+    <div class="mobile">Use the arrows to move. Drag to look around.</div><small>WebGL 2</small>
+  </footer>
+</section>
+<noscript>JavaScript and WebGL 2 are required to play.</noscript>
+<script type="module">
+  import("./aurelia.js").catch(error=>{
+    console.error(error);
+    document.querySelector("#status").textContent="Could not load the hotel. Check your connection and try again.";
+    document.querySelector("#retry").hidden=false;
+  });
+</script>
+</body>
+</html>

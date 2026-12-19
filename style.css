@@ -1,0 +1,60 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#faf5e8;--gold:#dfbf8c;--rule:#dec69e52;--ink:#0e1c1b}
+body{margin:0;background:#0d1614;color:var(--cream);font:15px/1.5 'Segoe UI',system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+button,select{font:inherit;cursor:pointer;border:0;border-radius:2px}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #f7dcad;outline-offset:4px}
+#viewport,#cover,#hotelHud{position:fixed;inset:0}
+#viewport canvas{display:block;width:100%;height:100%;touch-action:none;outline:0;cursor:grab}
+#viewport canvas:active{cursor:grabbing}
+#cover{background:linear-gradient(90deg,rgba(5,15,14,.94),rgba(6,15,14,.64) 35%,rgba(7,12,10,.04) 80%),linear-gradient(#0714137a,transparent 23%,transparent 62%,#071413df),url('./aurelia.png') 51% 54% /cover;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:clamp(22px,5vh,60px) 6vw;overflow:auto}
+header,footer,.wordmark,.tips,.tips span,.options,.options label{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1.5rem}
+.wordmark,.edition,.eyebrow,footer small{font:600 11px/1.5 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.19em}
+.wordmark{gap:16px;font-size:14px;letter-spacing:.31em}
+.wordmark svg{stroke:var(--gold);fill:none;stroke-width:1.45}
+.edition,.eyebrow,footer small{color:var(--gold)}
+.edition{color:var(--cream);text-shadow:0 1px 7px #000}
+.eyebrow:before{content:"";display:inline-block;width:38px;background:var(--gold);height:1px;margin:0 14px .28em 0}
+.intro{padding-top:3vh;max-width:830px}
+h1{margin:.13em 0 .26em;font:normal clamp(74px,8.2vw,148px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.062em;text-shadow:0 4px 20px #00171473}
+h1 em{margin-left:.055em;color:#efd5a6;font-weight:400}
+.story{margin:0;max-width:418px;font-size:clamp(16px,1.3vw,20px);line-height:1.56;color:#e0dfd4;text-wrap:pretty}
+.options{gap:28px;flex-wrap:wrap;margin-top:clamp(20px,4.8vh,58px)}
+#enter{background:var(--gold);color:#101c18;font-weight:650;min-width:212px;text-align:left;padding:16px 22px;transition:background .2s}
+#enter::after{content:"→";float:right;font-size:1.3em;line-height:1}
+#enter:hover{background:#f1dbb9}
+#enter:disabled{opacity:.56;cursor:progress}
+.options label{gap:12px;font-size:13px;color:#c7c7bb}
+select{background:#172321c9;border:1px solid var(--rule);color:var(--cream);padding:10px}
+#status,#retry{color:#efe3cc;font-size:13px;letter-spacing:.05em}
+#status::before{content:"";display:inline-block;width:.54em;height:.54em;vertical-align:.1em;border-radius:50%;margin-right:9px;background:var(--gold);animation:pulse 1s infinite alternate}
+.ready #status{visibility:hidden}
+@keyframes pulse{to{opacity:.25}}
+footer{border-top:1px solid var(--rule);padding-top:20px}
+.tips{gap:2.3vw;font-size:13px;color:#e3e2d9}.tips span{gap:9px}
+.tips b{color:#f3d6a1;font-weight:600}
+.mobile,#touch,#action{display:none}
+#hotelHud{pointer-events:none;user-select:none}
+#hotelHud button,#tip{background:#101b1ad6;color:#f4eada;padding:8px 13px;font-size:13px;line-height:1.3;backdrop-filter:blur(12px);border:1px solid #dfc5953b;border-radius:4px}
+#hotelHud button{pointer-events:auto;touch-action:none}
+#hotelHud button:hover,#hotelHud button:active{background:#e6c79c;color:#121e1c}
+.hotelTop,.hotelDock{display:flex;align-items:center;gap:5px;position:absolute;left:16px;right:16px;flex-wrap:wrap}
+.hotelTop{top:16px}.hotelDock{bottom:16px}
+#tip{background:#101b1aa3;border:0;text-shadow:0 1px 3px #000}
+@media(max-width:760px),(pointer:coarse){
+  h1{font-size:clamp(52px,11.6vw,90px)}.options{gap:16px}.tips,footer small{display:none}.mobile{display:block}
+  #cover{background-position:54% center}.wordmark{font-size:12px;gap:8px}.wordmark svg{width:29px}
+  .edition,.eyebrow{font-size:9px}.story{max-width:340px}
+  #hotelHud button,#tip{font-size:12px;padding:8px}
+  .hotelTop{top:8px;left:8px;right:8px;gap:3px}
+  .hotelDock{bottom:10px;left:8px;right:8px}.hotelDock #tip{width:100%;font-size:11px;order:-1}
+}
+@media(pointer:coarse){
+  #touch{display:grid;grid-template-columns:repeat(3,46px);gap:3px;position:absolute;bottom:100px;left:15px}
+  #touch button:first-child{grid-column:2}#touch button:nth-child(2){grid-column:1}
+  #hotelHud #touch button{height:46px;font-size:21px}
+  #action{display:block;position:absolute;right:14px;bottom:108px}
+}
+@media(max-height:540px){.intro{padding:0}h1{font-size:50px}.options{margin-top:14px}header,.eyebrow,footer{display:none}#cover{justify-content:center}.story{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#status::before{animation:none}}
