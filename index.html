@@ -7,7 +7,7 @@
 <meta name="description" content="Walk the deserted halls of Hôtel Aurelia. Swim under its vaulted roof, follow daylight up the ruined stairs and step out onto the balcony. A first-person web experience by Inverse.">
 <title>Hôtel Aurelia • Inverse</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23112120'/%3E%3Cpath d='M6 34V19a14 14 0 0 1 28 0v15M12 34V19a8 8 0 0 1 16 0v15M6 20h28M20 20V5m0 15L9 10m11 10 11-10' fill='none' stroke='%23e0c492' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=96c556d512f3">
 </head>
 <body class="playing">
 <main id="viewport"><div id="hotelHud" hidden></div></main>
@@ -18,7 +18,7 @@
     <p class="eyebrow">A first-person exploration</p>
     <h1 id="title">Hôtel <em>Aurelia</em></h1>
     <p class="story">Swim beneath the glass roof. Follow the light up the ruined staircase to the gallery above.</p>
-    <div class="options"><button type="button" id="enter" disabled>Enter the hotel</button><label for="resolution">Quality <select id="resolution"><option value="draft">Performance</option><option selected value="balanced">Balanced</option><option value="full">High</option></select></label></div>
+    <button type="button" id="enter" disabled>Enter the hotel</button>
     <p id="status" role="status" aria-live="polite">Downloading the hotel</p>
     <a id="retry" href="./" hidden>Reload</a>
   </div>
@@ -28,7 +28,7 @@
 </section>
 <noscript>JavaScript and WebGL 2 are required to play.</noscript>
 <script type="module">
-  import("./aurelia.js").catch(error=>{
+  import("./aurelia.js?v=fe5d7662fc45").catch(error=>{
     console.error(error);
     document.querySelector("#status").textContent="Could not load the hotel. Check your connection and try again.";
     document.querySelector("#retry").hidden=false;

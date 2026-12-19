@@ -10,7 +10,7 @@ There’s no timer. Start in the pool hall, swim under the glass roof or follow 
 
 ## How to play
 
-Choose a quality setting, wait for the hotel to load and select **Enter the hotel**. A desktop browser with WebGL 2 and hardware acceleration gives the best experience. The first visit loads about 40 MB before compression. **Performance** reduces the drawing resolution on slower devices.
+Wait for the hotel to load and select **Enter the hotel**. The game uses its highest web quality preset on desktop and touchscreens. A browser with WebGL 2 and hardware acceleration gives the best experience. The first visit loads about 40 MB before compression.
 
 | Control | Action |
 | --- | --- |
@@ -23,7 +23,7 @@ Choose a quality setting, wait for the hotel to load and select **Enter the hote
 | 9 / 0 | Visit the entrance or face the Palm Salon |
 | 1 | Return to the pool hall |
 | H / K | Hide the controls or take a photo |
-| Esc | Open the menu or change quality |
+| Esc | Pause and open the menu |
 
 **Sound** enables footsteps and room ambience. **Tour** follows a camera route. On touchscreens, hold the direction buttons and drag to look.
 
