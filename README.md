@@ -25,7 +25,7 @@ Wait for the hotel to load and select **Enter the hotel**. The game uses its hig
 | H / K | Hide the controls or take a photo |
 | Esc | Pause and open the menu |
 
-**Sound** enables footsteps and room ambience. **Tour** follows a camera route. On touchscreens, hold the direction buttons and drag to look.
+Select **Sound off** to turn on audio. A breeze carries through the windows. Your footsteps follow your pace, and the pool goes quiet when you stop swimming. **Tour** follows a camera route. On touchscreens, hold the direction buttons and drag to look.
 
 ## How it works
 
@@ -35,4 +35,4 @@ The renderer combines a precomputed light field with changing sun shadows, water
 
 ## Credits
 
-Built with [Three.js](https://threejs.org/). Surface scans and botanical materials include CC0 assets from [Poly Haven](https://polyhaven.com/) and [ambientCG](https://ambientcg.com/). Stone footsteps include a [recording by SecureSubset](https://freesound.org/people/SecureSubset/sounds/813622/). See [third-party notices](./NOTICES.txt).
+Built with [Three.js](https://threejs.org/). Surface scans and botanical materials include CC0 assets from [Poly Haven](https://polyhaven.com/) and [ambientCG](https://ambientcg.com/). The breeze, footsteps, pool and metal sounds were generated with ElevenLabs Sound Effects v3 through fal, then cut and mixed for the hotel. See [third-party notices](./NOTICES.txt).
