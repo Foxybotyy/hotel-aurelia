@@ -7,7 +7,72 @@
 <meta name="description" content="Walk the deserted halls of Hôtel Aurelia. Swim under its vaulted roof, follow daylight up the ruined stairs and step out onto the balcony. A first-person web experience by Inverse.">
 <title>Hôtel Aurelia • Inverse</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='6' fill='%23112120'/%3E%3Cpath d='M6 34V19a14 14 0 0 1 28 0v15M12 34V19a8 8 0 0 1 16 0v15M6 20h28M20 20V5m0 15L9 10m11 10 11-10' fill='none' stroke='%23e0c492' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="./style.css?v=96c556d512f3">
+<link rel="preload" as="image" href="./assets/98d108d68d813131b7f4.webp" fetchpriority="high">
+<link rel="modulepreload" href="./aurelia.js?v=7c30fc7802f8">
+<link rel="preload" as="fetch" crossorigin href="./assets/c94a017ddc1c2c2cf438.bin">
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#faf5e8;--gold:#dfbf8c;--rule:#dec69e52;--ink:#0e1c1b}
+body{margin:0;background:#0d1614;color:var(--cream);font:15px/1.5 'Segoe UI',system-ui,sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+button{font:inherit;cursor:pointer;border:0;border-radius:2px}
+button:focus-visible,a:focus-visible{outline:2px solid #f7dcad;outline-offset:4px}
+#viewport,#cover,#hotelHud{position:fixed;inset:0}
+#viewport canvas{display:block;width:100%;height:100%;touch-action:none;outline:0;cursor:grab}
+#viewport canvas:active{cursor:grabbing}
+#cover{background:linear-gradient(90deg,rgba(5,15,14,.94),rgba(6,15,14,.64) 35%,rgba(7,12,10,.04) 80%),linear-gradient(#0714137a,transparent 23%,transparent 62%,#071413df),url('./assets/98d108d68d813131b7f4.webp') 51% 54% /cover;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:clamp(22px,5vh,60px) 6vw;overflow:auto}
+header,footer,.wordmark,.tips,.tips span{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:1.5rem}
+.wordmark,.edition,.eyebrow,footer small{font:600 11px/1.5 'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:.19em}
+.wordmark{gap:16px;font-size:14px;letter-spacing:.31em}
+.wordmark svg{stroke:var(--gold);fill:none;stroke-width:1.45}
+.edition,.eyebrow,footer small{color:var(--gold)}
+.edition{color:var(--cream);text-shadow:0 1px 7px #000}
+.eyebrow:before{content:"";display:inline-block;width:38px;background:var(--gold);height:1px;margin:0 14px .28em 0}
+.intro{padding-top:3vh;max-width:830px}
+h1{margin:.13em 0 .26em;font:normal clamp(74px,8.2vw,148px)/1 Georgia,'Times New Roman',serif;letter-spacing:-.062em;text-shadow:0 4px 20px #00171473}
+h1 em{margin-left:.055em;color:#efd5a6;font-weight:400}
+.story{margin:0;max-width:418px;font-size:clamp(16px,1.3vw,20px);line-height:1.56;color:#e0dfd4;text-wrap:pretty}
+#enter{display:block;margin-top:clamp(20px,4.8vh,58px);background:var(--gold);color:#101c18;font-weight:650;min-width:212px;text-align:left;padding:16px 22px;transition:background .2s}
+#enter::after{content:"→";float:right;font-size:1.3em;line-height:1}
+#enter:hover{background:#f1dbb9}
+#enter:disabled{cursor:progress;color:var(--cream);background:linear-gradient(#e6c589,#e6c589) left bottom / var(--loaded,0%) 3px no-repeat,#132722cf;border:1px solid #e6c5896b;padding:15px 21px;transition:background-size .24s}
+#enter:disabled:after{content:attr(data-progress);font-size:.90em;font-weight:500;font-variant-numeric:tabular-nums;color:var(--gold);line-height:1.65;margin-left:18px}
+#waiting{font-size:13px;color:#efe3cc}
+#retry,#waiting a{color:var(--gold);text-underline-offset:3px}
+#status{min-height:1.5em;max-width:440px;text-shadow:0 1px 4px #071413}
+.ready #waiting{display:none}
+#status,#retry{color:#efe3cc;font-size:13px;letter-spacing:.05em}
+#status::before{content:"";display:inline-block;width:.54em;height:.54em;vertical-align:.1em;border-radius:50%;margin-right:9px;background:var(--gold);animation:pulse 1s infinite alternate}
+.ready #status{visibility:hidden}
+@keyframes pulse{to{opacity:.25}}
+footer{border-top:1px solid var(--rule);padding-top:20px}
+.tips{gap:2.3vw;font-size:13px;color:#e3e2d9}.tips span{gap:9px}
+.tips b{color:#f3d6a1;font-weight:600}
+.mobile,#touch,#action{display:none}
+#hotelHud{pointer-events:none;user-select:none}
+#hotelHud button,#tip{background:#101b1ad6;color:#f4eada;padding:8px 13px;font-size:13px;line-height:1.3;backdrop-filter:blur(12px);border:1px solid #dfc5953b;border-radius:4px}
+#hotelHud button{pointer-events:auto;touch-action:none}
+#hotelHud button:hover,#hotelHud button:active{background:#e6c79c;color:#121e1c}
+.hotelTop,.hotelDock{display:flex;align-items:center;gap:5px;position:absolute;left:16px;right:16px;flex-wrap:wrap}
+.hotelTop{top:16px}.hotelDock{bottom:16px}
+#tip{background:#101b1aa3;border:0;text-shadow:0 1px 3px #000}
+@media(max-width:760px),(pointer:coarse){
+  h1{font-size:clamp(52px,11.6vw,90px)}.tips,footer small{display:none}.mobile{display:block}
+  #cover{background-position:54% center;background-color:#07171342;background-blend-mode:normal,normal,multiply}
+  .story,.mobile,#status{text-shadow:0 1px 7px #071413}.wordmark{font-size:12px;gap:8px}.wordmark svg{width:29px}
+  .edition,.eyebrow{font-size:9px}.story{max-width:340px}
+  #hotelHud button,#tip{font-size:12px;padding:8px}
+  .hotelTop{top:8px;left:8px;right:8px;gap:3px}
+  .hotelDock{bottom:10px;left:8px;right:8px}.hotelDock #tip{width:100%;font-size:11px;order:-1}
+}
+@media(pointer:coarse){
+  #touch{display:grid;grid-template-columns:repeat(3,46px);gap:3px;position:absolute;bottom:100px;left:15px}
+  #touch button:first-child{grid-column:2}#touch button:nth-child(2){grid-column:1}
+  #hotelHud #touch button{height:46px;font-size:21px}
+  #action{display:block;position:absolute;right:14px;bottom:108px}
+}
+@media(max-height:540px){.intro{padding:0}h1{font-size:50px}#enter{margin-top:14px}header,.eyebrow,footer{display:none}#cover{justify-content:center}.story{font-size:14px}}
+@media(prefers-reduced-motion:reduce){#status::before{animation:none}}</style>
 </head>
 <body class="playing">
 <main id="viewport"><div id="hotelHud" hidden></div></main>
@@ -18,21 +83,39 @@
     <p class="eyebrow">A first-person exploration</p>
     <h1 id="title">Hôtel <em>Aurelia</em></h1>
     <p class="story">Swim beneath the glass roof. Follow the light up the ruined staircase to the gallery above.</p>
-    <button type="button" id="enter" disabled>Enter the hotel</button>
-    <p id="status" role="status" aria-live="polite">Downloading the hotel</p>
+    <button type="button" id="enter" disabled>Loading hotel</button>
+    <p id="status" role="status" aria-live="polite">Connecting to the hotel</p>
+    <div id="waiting" hidden>Still loading. You can keep waiting or <a href="./">reload the hotel</a>.</div>
     <a id="retry" href="./" hidden>Reload</a>
   </div>
   <footer><span class="hint" hidden></span><div class="tips"><span><b>W A S D</b> Walk</span><span><b>Drag</b> Look</span><span><b>J</b> Stairs</span><span><b>E</b> Interact</span><span><b>Esc</b> Menu</span></div>
     <div class="mobile">Use the arrows to move. Drag to look around.</div><small>WebGL 2</small>
   </footer>
 </section>
-<noscript>JavaScript and WebGL 2 are required to play.</noscript>
+<noscript><style>#enter,#status{display:none}</style><p style="position:fixed;bottom:0;left:6vw;background:#101d1c">Enable JavaScript to play Hôtel Aurelia.</p></noscript>
 <script type="module">
-  import("./aurelia.js?v=0fbb063c154d").catch(error=>{
-    console.error(error);
-    document.querySelector("#status").textContent="Could not load the hotel. Check your connection and try again.";
-    document.querySelector("#retry").hidden=false;
-  });
+  const byId = id => document.getElementById(id);
+  const cover = byId("cover");
+  const timer = setTimeout(() => {
+    if (!cover.classList.contains("ready") && byId("retry").hidden) byId("waiting").hidden=false;
+  }, 30000);
+  // A failed module import is cached by URL for the lifetime of a document.
+  // Retry once with a new URL if the first transfer was interrupted.
+  const bundle="./aurelia.js?v=7c30fc7802f8";
+  try {
+    await import(bundle);
+  } catch {
+    byId("status").textContent="Reconnecting…";
+    try {
+      await import(bundle+"&retry=1");
+    } catch {
+      clearTimeout(timer);
+      byId("waiting").hidden=true;
+      byId("enter").hidden=true;
+      byId("status").textContent="The player could not download. Check your connection and try again.";
+      byId("retry").hidden=false;
+    }
+  }
 </script>
 </body>
 </html>

@@ -10,7 +10,7 @@ There’s no timer. Start in the pool hall, swim under the glass roof or follow 
 
 ## How to play
 
-Wait for the hotel to load and select **Enter the hotel**. The game uses its highest web quality preset on desktop and touchscreens. A browser with WebGL 2 and hardware acceleration gives the best experience. The first visit loads about 40 MB before compression.
+Wait for the hotel to load and select **Enter the hotel**. The game uses its highest web quality preset on desktop and touchscreens. A browser with WebGL 2 and hardware acceleration gives the best experience. The first visit downloads the player and full-resolution texture packs. The audio bank loads separately when you turn on Sound. Previously downloaded packs can be reused when you return.
 
 | Control | Action |
 | --- | --- |
