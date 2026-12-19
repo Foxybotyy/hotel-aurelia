@@ -18,6 +18,7 @@ Wait for the hotel to load and select **Enter the hotel**. The game uses its hig
 | Drag the view or use arrow keys | Look around |
 | Mouse wheel | Move forward or back |
 | Swim, then W | Swim where you look, including downwards |
+| Space | Rise toward the surface while swimming |
 | E | Interact with a door, the desk lamp or a pool exit |
 | J / G | Jump to the stairs or balcony |
 | 9 / 0 | Visit the entrance or face the Palm Salon |
@@ -25,7 +26,7 @@ Wait for the hotel to load and select **Enter the hotel**. The game uses its hig
 | H / K | Hide the controls or take a photo |
 | Esc | Pause and open the menu |
 
-Select **Sound off** to turn on audio. A breeze carries through the windows. Your footsteps follow your pace, and the pool goes quiet when you stop swimming. **Tour** follows a camera route. On touchscreens, hold the direction buttons and drag to look.
+Select **Sound off** to turn on audio. A breeze carries through the windows. Your steps change as you cross loose plaster on the stairs. Dive for a moment and resurface to hear the swimmer catch their breath. The pool goes quiet when you stop swimming. **Tour** follows a camera route. On touchscreens, hold the direction buttons and drag to look.
 
 ## How it works
 
@@ -35,4 +36,4 @@ The renderer combines a precomputed light field with changing sun shadows, water
 
 ## Credits
 
-Built with [Three.js](https://threejs.org/). Surface scans and botanical materials include CC0 assets from [Poly Haven](https://polyhaven.com/) and [ambientCG](https://ambientcg.com/). The breeze, footsteps, pool and metal sounds were generated with ElevenLabs Sound Effects v3 through fal, then cut and mixed for the hotel. See [third-party notices](./NOTICES.txt).
+Built with [Three.js](https://threejs.org/). Surface scans and botanical materials include CC0 assets from [Poly Haven](https://polyhaven.com/) and [ambientCG](https://ambientcg.com/). The breeze, footsteps, loose rubble, breath, pool and metal sounds were generated with ElevenLabs Sound Effects v3 through fal, then cut and mixed for the hotel. See [third-party notices](./NOTICES.txt).
